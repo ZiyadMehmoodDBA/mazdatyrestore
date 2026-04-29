@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f0f4f7;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    text-align: left;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+/* Sidebar nav item — ripple wave from center on hover */
+.nav-item-wave {
+  background: radial-gradient(circle at center, #ccfbf1 50%, transparent 70%) center / 0% 0% no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+}
+.nav-item-wave:hover {
+  background-size: 250% 250%;
+  color: #0f766e; /* teal-700 */
+}
+.nav-item-wave:hover .nav-icon {
+  color: #0d9488; /* teal-600 */
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 18s linear infinite;
+}
