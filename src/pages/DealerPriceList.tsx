@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import {
-  Tag, Plus, RefreshCw, CheckCircle, Upload,
-  ChevronDown, ChevronUp, Zap, Trash2, Star, Search,
-  FileSpreadsheet, AlertCircle,
+  Tag, Plus, RefreshCw, CheckCircle,
+  ChevronDown, ChevronUp, Zap, Trash2, Star, Search, AlertCircle,
 } from 'lucide-react';
 import { api } from '../api/client';
 import { formatCurrency } from '../lib/utils';
@@ -14,7 +13,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import DealerPriceImportModal from '../components/DealerPriceImportModal';
 
 export default function DealerPriceList() {
-  const { data: lists, loading, refreshing, error, refresh } = useFetch<any[]>(api.dealerPriceLists.list, []);
+  const { data: lists, loading, refreshing, error, refresh } = useFetch<any[]>(api.dealerPriceLists.list);
   const applyAction   = useAsyncAction();
   const activateAction = useAsyncAction();
   const deleteAction  = useAsyncAction();

@@ -12,7 +12,7 @@ interface Props {
 type Tab = 'import' | 'manual';
 
 const REQUIRED_COLS = ['size', 'design', 'set_total'];
-const OPTIONAL_COLS = [
+const _OPTIONAL_COLS = [
   'category', 'ply_rating',
   'tyre_ex_factory', 'tyre_gst', 'tyre_total',
   'tube_ex_factory', 'tube_gst', 'tube_total',
@@ -145,7 +145,7 @@ export default function DealerPriceImportModal({ onClose, onSaved }: Props) {
         notes:          notes.trim() || null,
       });
 
-      const { added, errors } = await api.dealerPriceLists.addItems(id, items, false);
+      const { errors } = await api.dealerPriceLists.addItems(id, items, false);
 
       if (errors.length > 0) {
         console.warn('Import errors:', errors);
