@@ -2,11 +2,6 @@ import { cacheSettingsMap } from '../lib/appSettings';
 import { getAccessToken, getRefreshToken, setAccessToken, clearTokens } from '../lib/auth';
 import type { Sale, Purchase, Customer, Supplier, TireSku, Payment, User, Branch, Organization } from '../types/models';
 
-// In production VITE_API_URL points to the Railway backend (e.g. https://xxx.up.railway.app).
-// In dev it is empty and Vite's proxy handles /api → localhost:3001.
-const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
-const u = (path: string) => `${API_BASE}${path}`;
-
 // Registered by App.tsx so the client can trigger logout without a circular dep
 let _onLogout: (() => void) | null = null;
 export function registerLogoutCallback(fn: () => void) { _onLogout = fn; }
@@ -21,7 +16,7 @@ async function refreshAccessToken(): Promise<string> {
     const refreshToken = getRefreshToken();
     if (!refreshToken) throw new Error('No refresh token');
 
-    const res = await fetch(u('/api/auth/refresh'), {
+    const res = await fetch('/api/auth/refresh', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken }),
@@ -50,7 +45,7 @@ async function request<T>(path: string, options?: RequestInit, isRetry = false):
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
-  const res = await fetch(u(`/api${path}`), { headers, ...options });
+  const res = await fetch(`/api${path}`, { headers, ...options });
 
   if (res.status === 401 && !isRetry) {
     const body = await res.json().catch(() => ({}));
@@ -79,41 +74,41 @@ async function request<T>(path: string, options?: RequestInit, isRetry = false):
 export const api = {
   auth: {
     login: (data: { email: string; password: string; rememberMe?: boolean }) =>
-      fetch(u('/api/auth/login'), {
+      fetch('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       }).then(r => r.ok ? r.json() : r.json().then((e: any) => Promise.reject(new Error(e.error)))),
 
     forgotPassword: (email: string) =>
-      fetch(u('/api/auth/forgot-password'), {
+      fetch('/api/auth/forgot-password'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       }).then(r => r.ok ? r.json() : r.json().then((e: any) => Promise.reject(new Error(e.error)))),
 
     resetPassword: (resetToken: string, newPassword: string) =>
-      fetch(u('/api/auth/reset-password'), {
+      fetch('/api/auth/reset-password'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ resetToken, newPassword }),
       }).then(r => r.ok ? r.json() : r.json().then((e: any) => Promise.reject(new Error(e.error)))),
 
     google: (credential: string) =>
-      fetch(u('/api/auth/google'), {
+      fetch('/api/auth/google'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ credential }),
       }).then(r => r.ok ? r.json() : r.json().then((e: any) => Promise.reject(new Error(e.error)))),
 
     demo: () =>
-      fetch(u('/api/auth/demo'), {
+      fetch('/api/auth/demo'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       }).then(r => r.ok ? r.json() : r.json().then((e: any) => Promise.reject(new Error(e.error)))),
 
     register: (data: any) =>
-      fetch(u('/api/auth/register'), {
+      fetch('/api/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -121,7 +116,7 @@ export const api = {
 
     refresh: () => {
       const refreshToken = getRefreshToken();
-      return fetch(u('/api/auth/refresh'), {
+      return fetch('/api/auth/refresh'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken }),
@@ -130,7 +125,7 @@ export const api = {
 
     logout: () => {
       const refreshToken = getRefreshToken();
-      return fetch(u('/api/auth/logout'), {
+      return fetch('/api/auth/logout'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken }),

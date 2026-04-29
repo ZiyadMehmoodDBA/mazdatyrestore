@@ -18,16 +18,9 @@ app.use(helmet({
   contentSecurityPolicy: false, // API-only server; browser CSP is on the frontend
 }));
 
-// ── CORS ──────────────────────────────────────────────────────────────────────
-// Dev default: Vite dev server. Production: set ALLOWED_ORIGINS as a
-// comma-separated list of frontend URLs (e.g. https://your-app.vercel.app).
-const _defaultOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173'];
-const _allowedOrigins = process.env.ALLOWED_ORIGINS
-  ? process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).filter(Boolean)
-  : _defaultOrigins;
-
+// ── CORS — only allow the Vite dev server ─────────────────────────────────────
 app.use(cors({
-  origin: _allowedOrigins,
+  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'X-Org-ID', 'X-Branch-ID', 'Authorization'],
 }));
